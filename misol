@@ -1,0 +1,183 @@
+# from abc import ABC, abstractmethod
+
+
+# class Product(ABC):
+#     def __init__(self, name, price, categories, in_stock):
+#         self.__name = name
+#         self.__price = price
+#         self.categories = categories
+#         self.in_stock = in_stock
+
+#     @property
+#     def name(self):
+#         return self.__name
+
+#     @name.setter
+#     def name(self, value):
+#         if not value:
+#             raise ValueError("Mahsulot nomi yozilmagan !")
+#         self.__name = value
+
+#     @name.deleter
+#     def name(self):
+#         del self.__name
+
+#     @property
+#     def price(self):
+#         return self.__price
+
+#     @price.setter
+#     def price(self, value):
+#         if value <= 0:
+#             raise ValueError("Narx tug'ri kiriting !")
+#         self.__price = value
+
+#     @price.deleter
+#     def price(self):
+#         del self.__price
+
+#     @abstractmethod
+#     def get_info(self):
+#         pass
+
+# class ElectronicProduct(Product):
+#     def __init__(self, name, price, categories, in_stock, warranty_years):
+#         super().__init__(name, price, categories, in_stock)
+#         self.__warranty_years = warranty_years
+
+#     @property
+#     def warranty_years(self):
+#         return self.__warranty_years
+
+#     @warranty_years.setter
+#     def warranty_years(self, value):
+#         if value < 0:
+#             raise ValueError("Kafolat yillari musbat bulishi kerak !")
+#         self.__warranty_years = value
+
+#     @warranty_years.deleter
+#     def warranty_years(self):
+#         del self.__warranty_years
+
+#     def get_info(self):
+#         return f"{self.name} | Narx: {self.price} | Kafolat: {self.warranty_years} yil"
+
+# ep1 = ElectronicProduct("Laptop", 1200, ["Electronics"], True, 2)
+# ep2 = ElectronicProduct("Smartphone", 800, ["Electronics"], True, 1)
+
+# ep1.categories.append("Computers")
+# ep2.categories.append("Mobile")
+
+# setattr(ep1, "in_stock", False)
+# setattr(ep2, "new_model", True)
+
+# print(getattr(ep1, "in_stock"))
+# print(getattr(ep2, "new_model"))
+
+# print(hasattr(ep2, "new_model"))
+# print(hasattr(ep1, "discount"))
+
+# delattr(ep2, "new_model")
+# print(hasattr(ep2, "new_model"))
+
+#--------------------------------------------------------------#
+
+from abc import ABC, abstractmethod
+
+
+class Team(ABC):
+    def __init__(self, team_name, coach, players, country):
+        self.__team_name = team_name
+        self.__coach = coach
+        self.players = players
+        self.country = country
+
+    @property
+    def team_name(self):
+        return self.__team_name
+
+    @team_name.setter
+    def team_name(self, value):
+        if not value:
+            raise ValueError("Jamoa nomi kiritilmagan !")
+        self.__team_name = value
+
+    @team_name.deleter
+    def team_name(self):
+        del self.__team_name
+
+    @property
+    def coach(self):
+        return self.__coach
+
+    @coach.setter
+    def coach(self, value):
+        if not value:
+            raise ValueError("Murabbiy nomi kiritilmagan !")
+        self.__coach = value
+
+    @coach.deleter
+    def coach(self):
+        del self.__coach
+
+    @abstractmethod
+    def get_info(self):
+        pass
+
+class FootballTeam(Team):
+    def __init__(self, team_name, coach, players, country, stadium):
+        super().__init__(team_name, coach, players, country)
+        self.__stadium = stadium
+
+    @property
+    def stadium(self):
+        return self.__stadium
+
+    @stadium.setter
+    def stadium(self, value):
+        if not value:
+            raise ValueError("Stadion nomi kiritilmagan !")
+        self.__stadium = value
+
+    @stadium.deleter
+    def stadium(self):
+        del self.__stadium
+
+    @staticmethod
+    def is_full_team(players_list):
+        return len(players_list) >= 11
+
+    def get_info(self):
+        return f"{self.team_name} | Murabbiy: {self.coach} | Stadion: {self.stadium}"
+
+team1 = FootballTeam("Barcelona", "Xavi", [], "Spain", "Camp Nou")
+team2 = FootballTeam("Real Madrid", "Ancelotti", [], "Spain", "Santiago Bernabeu")
+
+team1.players.extend([
+    "Messi", "Xavi", "Iniesta", "Busquets", "Pique",
+    "Alba", "Pedro", "Villa", "Valdes", "Dani Alves", "Suarez"
+])
+
+team2.players.extend([
+    "Ronaldo", "Benzema", "Modric", "Kroos", "Casemiro",
+    "Ramos", "Marcelo", "Carvajal", "Courtois"
+])
+
+print(FootballTeam.is_full_team(team1.players))
+print(FootballTeam.is_full_team(team2.players))
+
+print(team1.team_name)
+
+team1.team_name = "FC Barcelona"
+
+del team1.coach
+
+setattr(team2, "country", "ESP")
+
+print(getattr(team2, "country"))
+
+print(hasattr(team2, "stadium"))
+
+delattr(team2, "country")
+print(hasattr(team2, "country"))
+
